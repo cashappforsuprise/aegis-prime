@@ -5,6 +5,7 @@ services:
     plan: free
     buildCommand: npm install && npm run build
     startCommand: npm start
+    rootDir: .
     envVars:
       - key: NODE_ENV
         value: production
@@ -17,6 +18,7 @@ services:
     plan: free
     buildCommand: npm install
     startCommand: npm run worker
+    rootDir: .
     envVars:
       - key: NODE_ENV
         value: production
