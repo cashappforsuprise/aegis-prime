@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: aegis-prime
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+    
+  - type: pserv
+    name: aegis-prime-worker
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run worker
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: aegis-db
+    databaseName: aegis
+    user: aegis_user
+    plan: free
+    postgresMajorVersion: 15
+    ipAllowList: []
+
+crons:
+  - id: aegis-cleanup
+    command: npm run cleanup
+    schedule: "0 2 * * *"
