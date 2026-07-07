@@ -2,8 +2,13 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 10000;
@@ -14,8 +19,11 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-// Health check endpoint
-app.get('/health', (req, res) => {
+// Serve static files from public directory
+app.use(express.static(path.join(__dirname, '../public')));
+
+// API Health check endpoint
+app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     environment: NODE_ENV,
@@ -23,13 +31,18 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Root endpoint
-app.get('/', (req, res) => {
+// API Root endpoint
+app.get('/api', (req, res) => {
   res.json({
     message: 'Aegis Prime API',
     version: '1.0.0',
     status: 'running'
   });
+});
+
+// Serve frontend for all other routes
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
 // Error handling middleware
